@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Učenja | Galaksija</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Prilagođeni stilovi za zvezdanu pozadinu i font */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Osnovna gradijent pozadina */
+            background-color: #071133;
+            background-image: linear-gradient(145deg, #0b1b3a, #071133 30%, #0f2a57 70%, #1a3a6b 100%);
+            background-attachment: fixed;
+            color: #E6F0FF;
+            overflow-x: hidden;
+        }
+
+        /* Animirani sloj sa zvezdama (partikli) */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            /* Tri sloja zvezda za parallax efekat */
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #E6F0FF, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, #A8B7D9, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #6fb3ff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 160px 120px, #E6F0FF, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 220px 180px, #A8B7D9, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 250px 250px;
+            opacity: 0.6;
+            animation: moveStars 60s linear infinite;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: 250px 500px; }
+        }
+
+        /* Kontejner za sadržaj koji ide PREKO zvezdane pozadine */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glassmorphism za header */
+        .glass-header {
+            background-color: rgba(11, 27, 58, 0.6); /* Polu-providna tamna pozadina */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(111, 179, 255, 0.1);
+        }
+
+        /* Stil za kartice plana učenja */
+        .plan-card {
+            background-color: rgba(15, 42, 87, 0.4); /* Polu-providna pozadina kartice */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(43, 108, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(111, 179, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(43, 108, 255, 0.1);
+        }
+        
+        /* Skrivanje scrollbar-a (opciono, za estetiku) */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #071133;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a3a6b;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2b6cff;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Animirana pozadina sa zvezdama -->
+    <div class="stars-bg"></div>
+
+    <!-- Glavni kontejner za sadržaj -->
+    <div class="content-wrapper">
+
+        <!-- Sticky Header (Navigacija) -->
+        <header class="glass-header sticky top-0 z-50 w-full">
+            <nav class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0">
+                        <span class="text-2xl font-bold text-white">STUDY GALAXY</span>
+                    </div>
+                    <!-- Navigacioni linkovi (Desktop) -->
+                    <div class="hidden sm:flex sm:space-x-8">
+                        <a href="#plan" class="text-[#A8B7D9] hover:text-white transition-colors duration-200">Plan Učenja</a>
+                        <a href="#dermatologija" class="text-[#A8B7D9] hover:text-white transition-colors duration-200">Dermatologija</a>
+                        <a href="#mfh" class="text-[#A8B7D9] hover:text-white transition-colors duration-200">MFH</a>
+                        <a href="#pedijatrija" class="text-[#A8B7D9] hover:text-white transition-colors duration-200">Pedijatrija</a>
+                    </div>
+                    <!-- Hamburger meni (Mobile) -->
+                    <div class="sm:hidden">
+                        <button class="text-[#A8B7D9] hover:text-white transition-colors duration-200">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Sekcija -->
+        <section class="min-h-[80vh] flex items-center justify-center text-center px-4 pt-20 pb-12 relative overflow-hidden">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-tight mb-4">
+                    🧠 Plan Učenja
+                </h1>
+                <p class="text-xl sm:text-2xl text-[#A8B7D9] font-light max-w-3xl mx-auto mb-8">
+                    Dermatologija, Maksilofacijalna Hirurgija i Pedijatrija
+                </p>
+                <!-- CTA Dugme -->
+                <a href="#plan" class="inline-block bg-[#2b6cff] text-white font-semibold all-caps rounded-full px-8 py-3 text-lg
+                            transition-all duration-300 ease-in-out
+                            hover:bg-[#6fb3ff] hover:shadow-lg hover:shadow-blue-500/30 hover:scale-105
+                            transform">
+                    Započni sa planom
+                </a>
+            </div>
+        </section>
+
+        <!-- Sekcija sa Planom Učenja -->
+        <main id="plan" class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16">
+            
+            <!-- Vremenska Kartica: Jutro -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">🌅 07:00 – 08:00</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">☀️</span> Buđenje + jutarnja rutina + doručak</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Lagani obrok (proteini + ugljeni hidrati)</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Kratak pregled planiranog dana</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: Dermatologija -->
+            <div id="dermatologija" class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">📘 08:00 – 10:00 — Dermatologija</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">🎯</span> Tema dana</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Učiš iz udžbenika + skripti</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Piši mini-sheme i koristi boje za diferencijalne dijagnoze</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1">🧴</span> Pauza 5–10 minuta na svakih 50 minuta</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: Pauza -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">☕ 10:00 – 10:15</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">🧘‍♂️</span> Kratka pauza: kafa, istezanje, bez telefona</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: MFH -->
+            <div id="mfh" class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">🦷 10:15 – 12:15 — Maksilofacijalna hirurgija</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">🎯</span> Tema dana</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Učiš sistematski: etiologija → klinička slika → dijagnostika → terapija</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Napravi flashcards za hirurške instrumente i zahvate</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: Ručak -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">🍽️ 12:15 – 13:15</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">🍝</span> Ručak + odmor</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Nakon jela šetnja 15 min, bez telefona i knjiga</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: Pedijatrija -->
+            <div id="pedijatrija" class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">👶 13:15 – 15:15 — Pedijatrija</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">🎯</span> Tema dana</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Koristi kliničke slučajeve i dijagrame</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Obrati pažnju na doze lekova i specifičnosti za uzrast</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: Pauza -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">☕ 15:15 – 15:45</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">☀️</span> Pauza — kafa, lagana muzika, odmor za oči</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: Dermatologija (Ponavljanje) -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">🩺 15:45 – 17:15 — Dermatologija (ponavljanje)</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Kratko ponavljanje u obliku test pitanja</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Prepiši kratke sažetke u svesku za „brzo ponavljanje“</li>
+                </ul>
+            </div>
+
+            <!-- Vsemenska Kartica: Pauza (Reset) -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">🧠 17:15 – 17:45</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">💤</span> Pauza + šetnja napolju ili vežbanje (mentalni reset)</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: MFH (Ponavljanje) -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">🦷 17:45 – 19:15 — Maksilofacijalna hirurgija (klinički pristup)</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Analiza slučajeva, gledanje slika rana i dijagnostičkih postupaka</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Poveži sa anatomijom lica i vaskularizacijom</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: Večera -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">🍽️ 19:15 – 20:00</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">🥗</span> Večera + kratak odmor</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: Pedijatrija (Ponavljanje) -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">👶 20:00 – 21:30 — Pedijatrija (ponavljanje i testovi)</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Radi test pitanja iz skripti i sa starih ispita</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1"></span> Ponavljaj patofiziološke mehanizme</li>
+                </ul>
+            </div>
+            
+            <!-- Vremenska Kartica: Generalno Ponavljanje -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-6">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">📚 21:30 – 22:30 — Generalno ponavljanje dana</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">🧾</span> Pregledaj sve tri oblasti u kratkim beleškama:</li>
+                    <li class="flex items-start ml-6"><span class="mr-3 mt-1"></span> Dermatologija: 10 ključnih pojmova</li>
+                    <li class="flex items-start ml-6"><span class="mr-3 mt-1"></span> MFH: 5 važnih hirurških principa</li>
+                    <li class="flex items-start ml-6"><span class="mr-3 mt-1"></span> Pedijatrija: 3 sindroma ili bolesti</li>
+                </ul>
+            </div>
+
+            <!-- Vremenska Kartica: Kraj -->
+            <div class="plan-card rounded-xl shadow-lg p-6 sm:p-8 mb-12">
+                <h2 class="text-2xl font-bold text-[#6fb3ff] mb-4">🌙 22:30 – 23:00</h2>
+                <ul class="list-none space-y-2 text-[#E6F0FF]">
+                    <li class="flex items-start"><span class="mr-3 mt-1">🧘‍♂️</span> Opusti se — podcast, toplo mleko, bez ekrana</li>
+                    <li class="flex items-start"><span class="mr-3 mt-1">🛌</span> Spavanje</li>
+                </ul>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-blue-900/30 mt-16">
+            <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 text-center text-[#A8B7D9]">
+                <p>&copy; 2025 Study Galaxy. Sva prava zadržana.</p>
+                <p class="text-sm mt-1">Dizajn inspirisan kosmosom za fokusirano učenje.</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
